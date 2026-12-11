@@ -9,7 +9,7 @@
       content="PulseSite — сервис для проверки отображения сайтов в разных браузерах."
     />
     <title>PulseSite — проверка сайтов</title>
-    <link rel="stylesheet" href="{% static 'css/style.css' %}" />
+    <link rel="stylesheet" href="{% static 'css/main.css' %}" />
   </head>
   <body data-theme="home">
     <header class="site-header">
@@ -32,13 +32,17 @@
           >
             Главная
           </button>
-          <a class="navbar__link" type="button" href="{% url 'registration' %}"
+          <form id="regForm">
+            {% csrf_token %}
+            <a class="navbar__link" type="button" href="{% url 'registration' %}" style="text-decoration: none;"
             >Регистрация</a
           >
+          </form>
           <a
             class="navbar__link navbar__link--accent"
             type="button"
             href="{% url 'Website_Test'%}"
+            style="text-decoration: none;"
             >Проверить сайт</a
           >
         </nav>
@@ -63,6 +67,7 @@
               class="button button--primary"
               type="button"
               href="{% url 'Website_Test'%}"
+              style="text-decoration: none;"
             >
               Начать проверку
               <span aria-hidden="true">→</span>
@@ -160,6 +165,6 @@
       aria-live="polite"
       aria-atomic="true"
     ></div>
-    <script src="{% static 'js/script.js' %}"></script>
+    <script src="{% static 'js/main.js' %}"></script>
   </body>
 </html>
